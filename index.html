@@ -1177,7 +1177,7 @@
     // Tự động đồng bộ khi mở trang và mỗi 5 giây
     updateSyncStats();
     syncFromCloud(false);
-    setInterval(() => { if (isConfigured()) syncFromCloud(false); }, 5000);
+    setInterval(() => { if (isConfigured()) syncFromCloud(false); }, 500);
   </script>
 </body>
 </html>
