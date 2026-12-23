@@ -827,12 +827,12 @@
           setSyncState('online', `Đã đồng bộ lúc ${hh}:${mm}:${ss}`);
           updateSyncStats();
           if (currentCandidate) renderDossier(currentCandidate);
-          if (showNotice) showModalAlert('Đồng bộ thành công', `Đã tải trạng thái mới nhất (${Object.keys(CLOUD_STATUSES).length} hồ sơ có phản hồi) từ Google Sheets.`);
+          if (showNotice) showModalAlert('Đồng bộ thành công', `Đã tải trạng thái mới nhất (${Object.keys(CLOUD_STATUSES).length} hồ sơ có phản hồi) từ hệ thống của Hội đồng Hóa học Quốc gia.`);
         } else {
-          setSyncState('error', 'Lỗi phản hồi Sheets');
+          setSyncState('error', 'Lỗi phản hồi từ hệ thống');
         }
       } catch (err) {
-        setSyncState('error', 'Không kết nối được Sheets');
+        setSyncState('error', 'Không kết nối được với hệ thống');
       }
     }
 
@@ -858,7 +858,7 @@
           return true;
         }
         setSyncState('error', 'Lưu thất bại');
-        showModalAlert('Lỗi lưu dữ liệu', (data && data.error) ? data.error : 'Không thể ghi dữ liệu lên Google Sheets.');
+        showModalAlert('Lỗi lưu dữ liệu', (data && data.error) ? data.error : 'Không thể ghi dữ liệu lên hệ thống của Hội đồng Hóa học Quốc gia.');
         return false;
       } catch (err) {
         setSyncState('error', 'Lỗi kết nối Sheets');
@@ -1174,10 +1174,10 @@
       if (e.key === 'Enter') performSearch();
     });
 
-    // Tự động đồng bộ khi mở trang và mỗi 30 giây
+    // Tự động đồng bộ khi mở trang và mỗi 5 giây
     updateSyncStats();
     syncFromCloud(false);
-    setInterval(() => { if (isConfigured()) syncFromCloud(false); }, 30000);
+    setInterval(() => { if (isConfigured()) syncFromCloud(false); }, 5000);
   </script>
 </body>
 </html>
